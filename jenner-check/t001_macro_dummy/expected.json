@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-07T07:37:18.907143Z",
+  "_captured_run_id": "r_be97f586956d46e4974a08204f660776",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.PREP created, with 6 rows and 2 columns.",
+    "NOTE: Deleting WORK.PREP (memtype=DATA)."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

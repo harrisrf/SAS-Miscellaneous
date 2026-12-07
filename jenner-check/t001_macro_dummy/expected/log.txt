@@ -1,0 +1,63 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* 2016 07 17 Ryan Harris */
+5          /* Takes categorical variables and turns them into dummy variables for models */
+6
+7          %macro dummy(
+8          		var_name 	/*The name of the categorical variable*/,
+9          		table_name 	/*The library & dataset name*/,
+10         		max_vars 	/*Maximum number of variables to create*/);
+11
+12         proc sql outobs=&max_vars. noprint;
+13         	create table prep as
+14         	select
+15         			a.&var_name.,
+16         			case
+17         				when b.total_count in (., 0) then 0
+18         				else a.var_count / b.total_count
+19         			end as percentage
+20         		from
+21         			(select &var_name., count(*) as var_count from &table_name. group by &var_name.) as a
+22         			full join (select count(*) as total_count from &table_name.) as b on 1=1
+23         		order by calculated percentage desc;
+24         quit;
+25
+26         proc sql noprint;
+27         	select
+28         		cat("case when &var_name. = '", cats(&var_name.), "' then 1 else 0 end as ", catx('_', "&var_name.", MONOTONIC())) into: case_statement separated by ","
+29         	from prep;
+30         quit;
+31
+32         proc datasets lib=work nodetails;
+33         	delete prep;
+34         run;
+35         %put &case_statement.;
+36         %mend;
+37
+38         %dummy(make, sashelp.cars, 8)
+NOTE: PROC SQL 
+
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+NOTE: Table WORK.PREP created, with 6 rows and 2 columns.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+NOTE: PROC DATASETS library=WORK
+
+NOTE: 
+                       Directory
+
+       Libref             WORK
+       Engine             PARQUET
+       Physical Name      /tmp/work/r_be97f586956d46e4974a08204f660776/work/febb7a5e-c23d-45f3-97ce-ed61294acd6e
+
+       #    Name                             Member Type
+       ----------------------------------------------------
+       1    PREP                             DATA
+
+NOTE: Deleting WORK.PREP (memtype=DATA).
+case when make = 'Make E' then 1 else 0 end as make_1,case when make = 'Make A' then 1 else 0 end as make_2,case when make = 'Make D' then 1 else 0 end as make_3,case when make = 'Make B' then 1 else 0 end as make_4,case when make = 'Make C' then 1 else 0 end as make_5,case when make = 'Make F' then 1 else 0 end as make_6

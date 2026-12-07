@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_dummy",
+  "source_file": "dummy_variables.sas",
+  "source_blob_sha": "27502b273957b83d190308f6de33a40eda79cc42",
+  "source_commit": "a81c45f2d00ec084d41d939d06cfa8d1d46ad88f",
+  "notes": "The %dummy macro definition and its %dummy(make, sashelp.cars, 8) call, byte-identical to the first 35 lines of the source; autoexec only caps obs."
+}
